@@ -1,0 +1,291 @@
+---
+// src/pages/portfolio/[slug].astro
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const allEvents = await getCollection('events');
+  const validEvents = allEvents.filter((entry) => !entry.id.startsWith('_'));
+
+  return validEvents.map((event) => {
+    const slug = event.slug || event.id.replace(/\.md$/, '');
+    return {
+      params: { slug },
+      props: { event },
+    };
+  });
+}
+
+const { event } = Astro.props;
+const { Content } = await render(event);
+
+const formattedDate = new Date(event.data.date).toLocaleDateString('en-US', {
+  month: 'long',
+  day: 'numeric',
+  year: 'numeric',
+});
+
+const inquiryMessage = encodeURIComponent(
+  `Hi Surya, I was reading your case study "${event.data.title}" in ${event.data.location}. I'd love to discuss planning an upcoming event.`
+);
+const whatsappUrl = `https://wa.me/918971023674?text=${inquiryMessage}`;
+---
+
+<BaseLayout
+  title={`${event.data.title} | Case Study by Surya`}
+  description={event.data.description}
+  image={event.data.featuredImage}
+  pageType="article"
+>
+  <article class="py-12 sm:py-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Back Navigation -->
+      <nav class="mb-8" aria-label="Breadcrumb">
+        <a
+          href="/#portfolio"
+          class="inline-flex items-center gap-2 text-sm font-semibold text-stone-400 hover:text-amber-400 transition-colors"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+          </svg>
+          <span>Back to All Celebrations</span>
+        </a>
+      </nav>
+
+      <!-- Event Header -->
+      <header class="space-y-4 mb-10">
+        <div class="flex flex-wrap items-center gap-3">
+          <span class="px-3.5 py-1 rounded-full text-xs font-semibold bg-amber-400/10 text-amber-400 border border-amber-400/30">
+            {event.data.category}
+          </span>
+          <span class="inline-flex items-center gap-1.5 text-xs text-stone-400 font-medium">
+            <svg class="w-3.5 h-3.5 text-amber-400" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd" />
+            </svg>
+            {event.data.location}
+          </span>
+          <span class="text-stone-600">•</span>
+          <time datetime={event.data.date} class="text-xs text-stone-400 font-medium">
+            {formattedDate}
+          </time>
+        </div>
+
+        <h1 class="font-serif text-3xl sm:text-5xl md:text-6xl font-bold text-stone-100 tracking-tight leading-tight">
+          {event.data.title}
+        </h1>
+
+        <p class="text-base sm:text-lg text-stone-300 max-w-4xl leading-relaxed">
+          {event.data.description}
+        </p>
+      </header>
+
+      <!-- Key Metadata Bar -->
+      <div class="p-6 rounded-2xl bg-stone-900/60 border border-stone-800 grid grid-cols-2 sm:grid-cols-4 gap-6 mb-12">
+        <div>
+          <span class="text-xs uppercase tracking-wider text-stone-400 font-medium block">Category</span>
+          <span class="text-sm sm:text-base font-semibold text-stone-200 mt-1 block">{event.data.category}</span>
+        </div>
+        <div>
+          <span class="text-xs uppercase tracking-wider text-stone-400 font-medium block">Location</span>
+          <span class="text-sm sm:text-base font-semibold text-stone-200 mt-1 block">{event.data.location}</span>
+        </div>
+        <div>
+          <span class="text-xs uppercase tracking-wider text-stone-400 font-medium block">Guest Count</span>
+          <span class="text-sm sm:text-base font-semibold text-stone-200 mt-1 block">{event.data.guestCount ? `${event.data.guestCount} Guests` : 'Private'}</span>
+        </div>
+        <div>
+          <span class="text-xs uppercase tracking-wider text-stone-400 font-medium block">Host / Client</span>
+          <span class="text-sm sm:text-base font-semibold text-stone-200 mt-1 block">{event.data.client || 'Confidential'}</span>
+        </div>
+      </div>
+
+      <!-- Hero Featured Image -->
+      <div class="rounded-3xl overflow-hidden border border-stone-800 aspect-[16/9] sm:aspect-[21/9] bg-stone-900 mb-14 shadow-2xl relative">
+        <img
+          src={event.data.featuredImage}
+          alt={event.data.title}
+          class="w-full h-full object-cover"
+        />
+        <div class="absolute inset-0 bg-gradient-to-t from-stone-950/80 via-transparent to-transparent"></div>
+        <div class="absolute bottom-6 left-6 right-6 flex items-center justify-between text-xs text-stone-300">
+          <span class="bg-stone-950/80 px-3 py-1.5 rounded-full border border-stone-700/60">
+            Curated by Surya • Memorable Events
+          </span>
+          <a
+            href={whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="bg-emerald-500 hover:bg-emerald-400 text-white font-bold px-4 py-1.5 rounded-full shadow-lg transition-colors flex items-center gap-1.5"
+          >
+            <span>Inquire About Similar Theme</span>
+            <span>→</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Main Content Layout (Grid) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start mb-16">
+        
+        <!-- Left: Case Study Details & Content -->
+        <div class="lg:col-span-8 space-y-10">
+          
+          <!-- Key Highlights Callout -->
+          {event.data.highlights && event.data.highlights.length > 0 && (
+            <div class="p-6 sm:p-8 rounded-2xl bg-amber-400/5 border border-amber-400/20">
+              <h3 class="font-serif text-lg font-bold text-amber-300 mb-4 flex items-center gap-2">
+                <span>✦</span>
+                Key Event Highlights
+              </h3>
+              <ul class="space-y-3">
+                {event.data.highlights.map((highlight: string) => (
+                  <li class="flex items-start gap-3 text-sm text-stone-200">
+                    <span class="text-amber-400 font-bold shrink-0 mt-0.5">✔</span>
+                    <span>{highlight}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          <!-- Markdown Body -->
+          <div class="prose prose-invert max-w-none prose-headings:font-serif prose-headings:text-stone-100 prose-p:text-stone-300 prose-p:leading-relaxed prose-strong:text-amber-400 prose-li:text-stone-300">
+            <Content />
+          </div>
+
+          <!-- Client Testimonial (if available) -->
+          {event.data.testimonial && (
+            <div class="p-6 sm:p-8 rounded-2xl bg-stone-900 border border-stone-800 relative overflow-hidden">
+              <div class="text-4xl text-amber-500/20 font-serif absolute top-4 right-6 select-none">
+                “
+              </div>
+              <p class="font-serif italic text-base sm:text-lg text-stone-200 leading-relaxed mb-4">
+                "{event.data.testimonial.quote}"
+              </p>
+              <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-full bg-amber-400/20 text-amber-400 font-bold flex items-center justify-center text-xs font-serif">
+                  {event.data.testimonial.author[0]}
+                </div>
+                <div>
+                  <p class="text-sm font-semibold text-stone-100">{event.data.testimonial.author}</p>
+                  {event.data.testimonial.relation && (
+                    <p class="text-xs text-stone-400">{event.data.testimonial.relation}</p>
+                  )}
+                </div>
+              </div>
+            </div>
+          )}
+
+        </div>
+
+        <!-- Right: Sticky Lead Card & Direct Contact -->
+        <aside class="lg:col-span-4 sticky top-28 space-y-6">
+          <div class="p-6 sm:p-8 rounded-3xl bg-stone-900/80 border border-stone-800 shadow-xl space-y-6">
+            <div>
+              <span class="text-xs uppercase font-bold text-amber-400 tracking-wider">Start Planning</span>
+              <h3 class="font-serif text-xl font-bold text-stone-100 mt-1">
+                Love this celebration style?
+              </h3>
+              <p class="text-xs text-stone-400 mt-2 leading-relaxed">
+                Surya can customize this exact concept for your chosen venue, guest count, and budget anywhere in Bengaluru.
+              </p>
+            </div>
+
+            <div class="space-y-3 pt-2">
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="w-full py-3.5 px-4 rounded-xl font-bold text-sm bg-emerald-500 hover:bg-emerald-400 text-white flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/20 transition-all"
+              >
+                <span>Chat with Surya on WhatsApp</span>
+                <span>→</span>
+              </a>
+
+              <a
+                href="/#quote"
+                class="w-full py-3.5 px-4 rounded-xl font-bold text-sm bg-amber-400 hover:bg-amber-300 text-stone-950 flex items-center justify-center gap-2 shadow-md transition-all"
+              >
+                <span>Request Custom Quote</span>
+              </a>
+
+              <a
+                href="tel:+918971023674"
+                class="w-full py-3 px-4 rounded-xl font-semibold text-xs text-stone-300 bg-stone-950 hover:bg-stone-800 border border-stone-800 flex items-center justify-center gap-2 transition-colors"
+              >
+                <span>Call Directly: 089710 23674</span>
+              </a>
+            </div>
+
+            <div class="pt-4 border-t border-stone-800 text-xs text-stone-400 space-y-2">
+              <div class="flex items-center justify-between">
+                <span>Studio Location:</span>
+                <span class="text-stone-300 font-medium">Kodathi Gate, Sarjapur Rd</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span>Operating Hours:</span>
+                <span class="text-stone-300 font-medium">Daily 9 AM – 10 PM</span>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+      </div>
+
+      <!-- Additional Photo Gallery -->
+      {event.data.galleryImages && event.data.galleryImages.length > 0 && (
+        <section class="pt-12 border-t border-stone-800">
+          <div class="mb-8">
+            <span class="text-amber-400 text-xs font-bold uppercase tracking-widest block mb-1">
+              Visual Highlights
+            </span>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-stone-100">
+              Celebration Gallery & Details
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+            {event.data.galleryImages.map((imgUrl: string, idx: number) => (
+              <div class="group relative rounded-2xl overflow-hidden border border-stone-800 bg-stone-900 aspect-[4/3]">
+                <img
+                  src={imgUrl}
+                  alt={`${event.data.title} photo ${idx + 1}`}
+                  loading="lazy"
+                  class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+                <div class="absolute inset-0 bg-stone-950/20 group-hover:opacity-0 transition-opacity"></div>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      <!-- Bottom Conversion Callout -->
+      <section class="mt-20 p-8 sm:p-12 rounded-3xl bg-gradient-to-r from-stone-900 via-stone-900 to-amber-950/30 border border-stone-800 text-center">
+        <h2 class="font-serif text-2xl sm:text-4xl font-bold text-stone-100 mb-3">
+          Ready to Turn Your Special Moments Into Lasting Memories?
+        </h2>
+        <p class="text-stone-400 text-sm sm:text-base max-w-2xl mx-auto mb-8">
+          Contact Surya today for free theme planning, venue walkthroughs, and custom proposals tailored to your budget.
+        </p>
+        <div class="flex flex-wrap items-center justify-center gap-4">
+          <a
+            href="/#quote"
+            class="px-8 py-3.5 rounded-full font-bold text-sm bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-stone-950 shadow-lg shadow-amber-500/20"
+          >
+            Request Free Quote
+          </a>
+          <a
+            href={whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="px-8 py-3.5 rounded-full font-bold text-sm bg-emerald-500 hover:bg-emerald-400 text-white shadow-lg"
+          >
+            Chat on WhatsApp
+          </a>
+        </div>
+      </section>
+
+    </div>
+  </article>
+</BaseLayout>

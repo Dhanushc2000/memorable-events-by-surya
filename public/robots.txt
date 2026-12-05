@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://memorableeventsbysurya.com/sitemap-index.xml

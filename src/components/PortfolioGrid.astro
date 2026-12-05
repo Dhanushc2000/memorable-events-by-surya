@@ -1,0 +1,207 @@
+---
+// src/components/PortfolioGrid.astro
+import { getCollection } from 'astro:content';
+
+interface Props {
+  limit?: number;
+}
+
+const { limit } = Astro.props;
+
+const rawEvents = await getCollection('events');
+const validEvents = rawEvents
+  .filter((e) => !e.id.startsWith('_'))
+  .sort((a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime());
+
+const events = limit ? validEvents.slice(0, limit) : validEvents;
+
+const categories = [
+  'All',
+  'Weddings & Engagements',
+  'Birthdays & Anniversaries',
+  'Private Parties',
+  'Event Decoration & Themes',
+] as const;
+---
+
+<div class="w-full">
+  <!-- Filter Buttons -->
+  <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-10 sm:mb-14">
+    {categories.map((cat, index) => (
+      <button
+        type="button"
+        data-category-filter={cat}
+        class={`category-filter-btn px-4 sm:px-5 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-medium transition-all duration-300 ${
+          index === 0
+            ? 'active-filter bg-amber-400 text-stone-950 font-bold shadow-lg shadow-amber-400/20 scale-105'
+            : 'bg-stone-900/80 text-stone-300 hover:text-stone-100 hover:bg-stone-800 border border-stone-800/80 hover:border-stone-700'
+        }`}
+      >
+        {cat}
+      </button>
+    ))}
+  </div>
+
+  <!-- Portfolio Grid -->
+  <div id="portfolio-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8">
+    {events.map((event) => {
+      const slug = event.slug || event.id.replace(/\.md$/, '');
+      return (
+        <article
+          data-category={event.data.category}
+          class="portfolio-card group relative bg-stone-900/60 rounded-2xl overflow-hidden border border-stone-800 hover:border-amber-500/50 transition-all duration-500 hover:shadow-2xl hover:shadow-amber-500/10 flex flex-col"
+        >
+          <!-- Image Container -->
+          <div class="relative aspect-[16/10] overflow-hidden bg-stone-900">
+            <img
+              src={event.data.featuredImage}
+              alt={event.data.title}
+              loading="lazy"
+              class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-stone-950 via-stone-950/20 to-transparent opacity-80 group-hover:opacity-60 transition-opacity duration-300"></div>
+            
+            <!-- Category Tag -->
+            <div class="absolute top-4 left-4 z-10">
+              <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-stone-950/80 backdrop-blur-md text-amber-400 border border-amber-400/30">
+                {event.data.category}
+              </span>
+            </div>
+
+            <!-- Location Badge -->
+            <div class="absolute top-4 right-4 z-10">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-stone-950/80 backdrop-blur-md text-stone-300 border border-stone-700/60">
+                <svg class="w-3.5 h-3.5 text-amber-400" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd" />
+                </svg>
+                {event.data.location}
+              </span>
+            </div>
+          </div>
+
+          <!-- Content Details -->
+          <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between space-y-4">
+            <div class="space-y-2">
+              <div class="flex items-center gap-3 text-xs text-stone-400 font-medium">
+                {event.data.guestCount && (
+                  <span>👥 {event.data.guestCount} Guests</span>
+                )}
+                {event.data.client && (
+                  <span>• Hosted for {event.data.client}</span>
+                )}
+              </div>
+              <h3 class="font-serif text-xl sm:text-2xl font-bold text-stone-100 group-hover:text-amber-400 transition-colors leading-snug">
+                <a href={`/portfolio/${slug}`}>
+                  {event.data.title}
+                </a>
+              </h3>
+              <p class="text-sm text-stone-400 line-clamp-2 leading-relaxed">
+                {event.data.description}
+              </p>
+            </div>
+
+            <div class="pt-2 flex items-center justify-between border-t border-stone-800/80">
+              <a
+                href={`/portfolio/${slug}`}
+                class="inline-flex items-center gap-2 text-sm font-semibold text-amber-400 hover:text-amber-300 group-hover:translate-x-1 transition-all duration-200"
+              >
+                <span>View Full Case Study</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                </svg>
+              </a>
+
+              <a
+                href={`https://wa.me/918971023674?text=${encodeURIComponent(`Hi Surya, I saw the case study for "${event.data.title}" and would like to inquire about similar event planning.`)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-xs text-stone-400 hover:text-emerald-400 flex items-center gap-1 transition-colors"
+                title="Inquire via WhatsApp"
+              >
+                <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
+                  <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/>
+                </svg>
+                <span>Inquire</span>
+              </a>
+            </div>
+          </div>
+        </article>
+      );
+    })}
+  </div>
+
+  <!-- Empty state if all items filtered out -->
+  <div id="no-events-msg" class="hidden text-center py-16 text-stone-400">
+    <p class="text-lg">No events found in this category.</p>
+    <button
+      type="button"
+      id="reset-filter-btn"
+      class="mt-4 px-4 py-2 bg-stone-800 hover:bg-stone-700 text-stone-200 text-sm font-semibold rounded-full"
+    >
+      Show All Events
+    </button>
+  </div>
+</div>
+
+<script>
+  function setupPortfolioFilter() {
+    const buttons = document.querySelectorAll<HTMLButtonElement>('.category-filter-btn');
+    const cards = document.querySelectorAll<HTMLElement>('.portfolio-card');
+    const noEventsMsg = document.getElementById('no-events-msg');
+    const resetBtn = document.getElementById('reset-filter-btn');
+
+    if (!buttons.length || !cards.length) return;
+
+    function filterCategory(targetCategory: string) {
+      let visibleCount = 0;
+
+      // Update button styles
+      buttons.forEach((btn) => {
+        const cat = btn.getAttribute('data-category-filter');
+        if (cat === targetCategory) {
+          btn.classList.add('active-filter', 'bg-amber-400', 'text-stone-950', 'font-bold', 'shadow-lg', 'shadow-amber-400/20', 'scale-105');
+          btn.classList.remove('bg-stone-900/80', 'text-stone-300', 'border', 'border-stone-800/80');
+        } else {
+          btn.classList.remove('active-filter', 'bg-amber-400', 'text-stone-950', 'font-bold', 'shadow-lg', 'shadow-amber-400/20', 'scale-105');
+          btn.classList.add('bg-stone-900/80', 'text-stone-300', 'border', 'border-stone-800/80');
+        }
+      });
+
+      // Filter cards
+      cards.forEach((card) => {
+        const cardCategory = card.getAttribute('data-category');
+        if (targetCategory === 'All' || cardCategory === targetCategory) {
+          card.classList.remove('hidden');
+          visibleCount++;
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+
+      if (noEventsMsg) {
+        if (visibleCount === 0) {
+          noEventsMsg.classList.remove('hidden');
+        } else {
+          noEventsMsg.classList.add('hidden');
+        }
+      }
+    }
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const cat = btn.getAttribute('data-category-filter') || 'All';
+        filterCategory(cat);
+      });
+    });
+
+    if (resetBtn) {
+      resetBtn.addEventListener('click', () => {
+        filterCategory('All');
+      });
+    }
+  }
+
+  // Setup on initial load and handle Astro page transitions if used
+  setupPortfolioFilter();
+  document.addEventListener('astro:page-load', setupPortfolioFilter);
+</script>

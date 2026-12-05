@@ -1,0 +1,479 @@
+---
+// src/pages/index.astro
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PortfolioGrid from '../components/PortfolioGrid.astro';
+import QuoteForm from '../components/QuoteForm.astro';
+
+const serviceAreas = [
+  'Sarjapur Road',
+  'Kodathi',
+  'Bellandur',
+  'Marathahalli',
+  'Carmelaram',
+  'Bengaluru',
+];
+
+const services = [
+  {
+    icon: '💍',
+    title: 'Weddings & Engagements',
+    description:
+      'Grand traditional muhurthams, contemporary sangeet galas, intimate ring ceremonies, and reception stages. We handle floral architecture, lighting, bridal pathways, and complete guest hospitality.',
+    badge: 'Signature Specialty',
+  },
+  {
+    icon: '🎂',
+    title: 'Birthdays & Anniversaries',
+    description:
+      'From milestone golden jubilees to high-energy themed birthdays. Featuring customized memory installations, interactive dessert tables, acoustic staging, and personalized keepsakes.',
+    badge: 'Memorable Milestones',
+  },
+  {
+    icon: '🍸',
+    title: 'Private Parties & Soirees',
+    description:
+      'Exclusive rooftop cocktail evenings, bohemian terrace parties, festive family reunions, and luxury gatherings with ambient illumination, lounge styling, and live mixology coordination.',
+    badge: 'Exclusive Gatherings',
+  },
+  {
+    icon: '✨',
+    title: 'Event Decoration & Themes',
+    description:
+      'Bespoke floral styling, customized balloon art, thematic stage architecture, dynamic neon signage, ambient wash lighting, and exquisite tablescapes crafted for your specific venue.',
+    badge: 'Artisanal Decor',
+  },
+];
+
+const whyChooseUs = [
+  {
+    title: 'Personal Hands-On Supervision',
+    desc: 'Surya personally oversees every event timeline, vendor coordination, and design detail on-site so you can enjoy your celebration completely stress-free.',
+    icon: '👑',
+  },
+  {
+    title: 'Tailored Vision & Transparent Budgets',
+    desc: 'No cookie-cutter packages. Every event decoration and arrangement is custom designed to match your aesthetic preferences and exact budget expectations.',
+    icon: '🎯',
+  },
+  {
+    title: 'Hyperlocal Bengaluru East Mastery',
+    desc: 'Deep familiarity with top venues, villa communities, and terrace setups across Sarjapur Road, Kodathi Gate, Bellandur, and Carmelaram.',
+    icon: '📍',
+  },
+  {
+    title: 'Flawless Vendor & Venue Alignment',
+    desc: 'Comprehensive management of sound, intelligent lighting, floral sourcing, caterer logistics, and guest seating seamlessly under one roof.',
+    icon: '🤝',
+  },
+];
+---
+
+<BaseLayout
+  title="Memorable events by Surya | Event Planning Service in Bengaluru"
+  description="Memorable Events is your trusted partner for planning and organizing unforgettable celebrations. Specializing in weddings, birthdays, anniversaries, private parties, and stage decoration in Sarjapur Road, Bengaluru."
+>
+  <!-- Hero Section -->
+  <section class="relative min-h-[90vh] flex items-center justify-center overflow-hidden py-16 sm:py-24">
+    <!-- Background Image with Gradient Overlays -->
+    <div class="absolute inset-0 z-0">
+      <img
+        src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=2000&q=80"
+        alt="Memorable Events Luxury Celebration"
+        class="w-full h-full object-cover object-center filter brightness-[0.25] scale-105 animate-pulse duration-1000"
+      />
+      <div class="absolute inset-0 bg-gradient-to-b from-stone-950 via-stone-950/80 to-stone-950"></div>
+      <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-amber-500/10 via-transparent to-transparent"></div>
+    </div>
+
+    <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <!-- Eyebrow Badge -->
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-400/10 border border-amber-400/30 text-amber-400 text-xs sm:text-sm font-semibold tracking-wide uppercase mb-6 shadow-lg shadow-amber-400/5">
+        <span class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
+        <span>Bengaluru's Trusted Event Planning Service</span>
+      </div>
+
+      <!-- Main Title -->
+      <h1 class="font-serif text-4xl sm:text-6xl md:text-7xl font-bold text-stone-100 tracking-tight leading-[1.15] mb-6">
+        Turn Special Moments Into <br class="hidden sm:inline" />
+        <span class="gold-gradient-text italic">Lasting Memories</span>
+      </h1>
+
+      <!-- Subheadline matching business description -->
+      <p class="max-w-3xl mx-auto text-base sm:text-lg md:text-xl text-stone-300 font-light leading-relaxed mb-10">
+        <strong class="text-stone-100 font-medium">Memorable Events by Surya</strong> is your trusted partner for planning and organizing unforgettable celebrations. We specialize in creating beautifully planned events tailored to your vision, style, and budget.
+      </p>
+
+      <!-- Action Buttons -->
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-5 mb-14">
+        <a
+          href="#quote"
+          class="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 rounded-full text-base font-bold text-stone-950 bg-gradient-to-r from-amber-400 via-amber-500 to-amber-600 hover:from-amber-300 hover:to-amber-500 shadow-xl shadow-amber-500/25 hover:shadow-amber-500/40 transition-all duration-300 transform hover:-translate-y-0.5 active:scale-95"
+        >
+          Plan Your Event With Surya
+        </a>
+
+        <a
+          href="#portfolio"
+          class="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 rounded-full text-base font-semibold text-stone-200 bg-stone-900/90 hover:bg-stone-800/90 border border-stone-700/80 hover:border-amber-400/50 transition-all duration-300"
+        >
+          Explore Bengaluru Portfolio
+        </a>
+
+        <a
+          href="tel:+918971023674"
+          class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-4 rounded-full text-sm font-semibold text-amber-400 bg-stone-950/80 hover:bg-stone-900 border border-amber-400/40 transition-all duration-300"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+          </svg>
+          <span>089710 23674</span>
+        </a>
+      </div>
+
+      <!-- Trust Badges & Local Coverage -->
+      <div class="pt-8 border-t border-stone-800/70 grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+        <div class="p-3 rounded-xl bg-stone-900/40 border border-stone-800/60">
+          <div class="text-amber-400 font-serif font-bold text-xl sm:text-2xl">5.0 ★</div>
+          <div class="text-stone-400 text-xs mt-1">Client Satisfaction</div>
+        </div>
+        <div class="p-3 rounded-xl bg-stone-900/40 border border-stone-800/60">
+          <div class="text-amber-400 font-serif font-bold text-xl sm:text-2xl">100%</div>
+          <div class="text-stone-400 text-xs mt-1">Tailored Designs</div>
+        </div>
+        <div class="p-3 rounded-xl bg-stone-900/40 border border-stone-800/60">
+          <div class="text-amber-400 font-serif font-bold text-xl sm:text-2xl">Sarjapur Rd</div>
+          <div class="text-stone-400 text-xs mt-1">Studio & Service Hub</div>
+        </div>
+        <div class="p-3 rounded-xl bg-stone-900/40 border border-stone-800/60">
+          <div class="text-amber-400 font-serif font-bold text-xl sm:text-2xl">9 AM – 10 PM</div>
+          <div class="text-stone-400 text-xs mt-1">Open Daily</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section class="py-20 sm:py-28 bg-stone-950 relative border-t border-stone-900" id="services">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <span class="text-amber-400 text-xs font-bold uppercase tracking-widest block mb-2">
+          End-to-End Event Management
+        </span>
+        <h2 class="font-serif text-3xl sm:text-5xl font-bold text-stone-100 mb-4">
+          Services Tailored to Your Vision
+        </h2>
+        <p class="text-stone-400 text-sm sm:text-base leading-relaxed">
+          From birthdays and anniversaries to weddings, engagements, private parties, and special occasions, we take care of every detail to make your event seamless and memorable.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+        {services.map((service) => (
+          <div class="group relative bg-stone-900/50 hover:bg-stone-900/90 border border-stone-800 hover:border-amber-500/40 rounded-2xl p-7 transition-all duration-300 flex flex-col justify-between hover:shadow-xl hover:shadow-amber-500/5">
+            <div>
+              <div class="flex items-center justify-between mb-5">
+                <span class="text-3xl p-3 bg-stone-950 rounded-xl border border-stone-800/80 group-hover:scale-110 transition-transform">
+                  {service.icon}
+                </span>
+                <span class="text-[11px] font-semibold text-amber-400 bg-amber-400/10 px-2.5 py-1 rounded-full border border-amber-400/20">
+                  {service.badge}
+                </span>
+              </div>
+              <h3 class="font-serif text-xl font-bold text-stone-100 mb-3 group-hover:text-amber-400 transition-colors">
+                {service.title}
+              </h3>
+              <p class="text-stone-400 text-xs sm:text-sm leading-relaxed mb-6">
+                {service.description}
+              </p>
+            </div>
+            <div>
+              <a
+                href="#quote"
+                class="inline-flex items-center text-xs font-semibold text-amber-400 group-hover:text-amber-300 gap-1.5 transition-colors"
+              >
+                <span>Request Custom Quote</span>
+                <span class="group-hover:translate-x-1 transition-transform">→</span>
+              </a>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <!-- Feature Highlight Row -->
+      <div class="mt-12 p-6 sm:p-8 rounded-2xl bg-gradient-to-r from-stone-900 via-stone-900/70 to-stone-900 border border-stone-800 flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="flex items-center gap-4">
+          <div class="w-12 h-12 rounded-xl bg-amber-400/10 border border-amber-400/30 flex items-center justify-center text-amber-400 text-xl shrink-0">
+            ✨
+          </div>
+          <div>
+            <h4 class="font-serif font-bold text-stone-100 text-base sm:text-lg">
+              Have a Specific Theme or Creative Idea in Mind?
+            </h4>
+            <p class="text-stone-400 text-xs sm:text-sm mt-0.5">
+              We specialize in custom event arrangements, unique floral palettes, and bespoke spatial layouts.
+            </p>
+          </div>
+        </div>
+        <a
+          href="https://wa.me/918971023674?text=Hi%20Surya%2C%20I%20have%20a%20custom%20event%20theme%20in%20mind%20and%20would%20love%20to%20discuss%20ideas."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="shrink-0 px-6 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-white font-bold text-xs sm:text-sm shadow-lg shadow-emerald-500/20 flex items-center gap-2 transition-all"
+        >
+          <span>Chat Directly with Surya</span>
+          <span>→</span>
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Portfolio Showcase Section -->
+  <section class="py-20 sm:py-28 bg-stone-950 relative border-t border-stone-900" id="portfolio">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
+        <span class="text-amber-400 text-xs font-bold uppercase tracking-widest block mb-2">
+          Real Celebrations in Bengaluru
+        </span>
+        <h2 class="font-serif text-3xl sm:text-5xl font-bold text-stone-100 mb-4">
+          Our Curated Event Portfolio
+        </h2>
+        <p class="text-stone-400 text-sm sm:text-base leading-relaxed">
+          Explore realistic case studies from Sarjapur Road, Bellandur, and Kodathi Gate. Filter by occasion to see our decoration, theme planning, and coordination in action.
+        </p>
+      </div>
+
+      <!-- Filterable Portfolio Grid Component -->
+      <PortfolioGrid />
+
+    </div>
+  </section>
+
+  <!-- Why Choose Us Section -->
+  <section class="py-20 sm:py-28 bg-stone-900/40 relative border-t border-stone-900" id="why-us">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        
+        <div class="lg:col-span-5 space-y-6">
+          <span class="text-amber-400 text-xs font-bold uppercase tracking-widest block">
+            The Surya Guarantee
+          </span>
+          <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-stone-100 leading-tight">
+            Why Bengaluru Families Trust Memorable Events
+          </h2>
+          <p class="text-stone-300 text-sm sm:text-base leading-relaxed">
+            At Memorable Events, we believe every occasion deserves to be special. We are committed to delivering creative ideas, quality service, and memorable experiences that reflect your true individuality without stressful coordination headaches.
+          </p>
+
+          <div class="p-6 rounded-2xl bg-stone-950/80 border border-stone-800 space-y-3">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-full bg-amber-400/20 text-amber-400 flex items-center justify-center font-serif font-bold text-sm">
+                S
+              </div>
+              <div>
+                <p class="text-stone-200 text-sm font-semibold">Surya</p>
+                <p class="text-stone-400 text-xs">Founder & Lead Event Planner</p>
+              </div>
+            </div>
+            <p class="text-xs text-stone-400 italic">
+              "Your milestone day happens only once. My team and I treat your celebration with the exact same passion, punctuality, and perfection we would give our own families."
+            </p>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5">
+          {whyChooseUs.map((item) => (
+            <div class="p-6 rounded-2xl bg-stone-950/70 border border-stone-800/90 hover:border-amber-400/40 transition-colors space-y-3">
+              <span class="text-2xl p-2.5 rounded-xl bg-stone-900 inline-block border border-stone-800">
+                {item.icon}
+              </span>
+              <h3 class="font-serif text-lg font-bold text-stone-100">
+                {item.title}
+              </h3>
+              <p class="text-xs sm:text-sm text-stone-400 leading-relaxed">
+                {item.desc}
+              </p>
+            </div>
+          ))}
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Studio Location & Operating Hours Card -->
+  <section class="py-20 sm:py-28 bg-stone-950 relative border-t border-stone-900" id="studio">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <span class="text-amber-400 text-xs font-bold uppercase tracking-widest block mb-2">
+          Local Presence in Bengaluru
+        </span>
+        <h2 class="font-serif text-3xl sm:text-5xl font-bold text-stone-100 mb-4">
+          Visit Our Studio or Schedule a Consultation
+        </h2>
+        <p class="text-stone-400 text-sm sm:text-base leading-relaxed">
+          Conveniently located along Sarjapur Main Road at Kodathi Gate. We actively plan and execute celebrations across East Bengaluru.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+        
+        <!-- Detailed Location & NAP Card -->
+        <div class="lg:col-span-7 bg-stone-900/60 border border-stone-800 rounded-3xl p-8 sm:p-10 flex flex-col justify-between">
+          <div class="space-y-6">
+            <div class="flex items-center justify-between pb-6 border-b border-stone-800">
+              <div>
+                <span class="text-xs uppercase tracking-widest font-bold text-amber-400">Official NAP Verification</span>
+                <h3 class="font-serif text-2xl font-bold text-stone-100 mt-1">
+                  Memorable events by Surya
+                </h3>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 text-xs font-semibold">
+                Open Daily
+              </span>
+            </div>
+
+            <!-- Address details -->
+            <div class="space-y-4 text-sm">
+              <div class="flex items-start gap-3.5">
+                <div class="w-9 h-9 rounded-xl bg-stone-950 border border-stone-800 flex items-center justify-center text-amber-400 shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                  </svg>
+                </div>
+                <div>
+                  <p class="text-stone-400 text-xs uppercase font-semibold">Exact Studio Address</p>
+                  <p class="text-stone-200 font-medium text-base mt-0.5">
+                    Sarjapur Main Road, Kodathi Gate, Bengaluru, Karnataka 560035, India
+                  </p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-3.5">
+                <div class="w-9 h-9 rounded-xl bg-stone-950 border border-stone-800 flex items-center justify-center text-amber-400 shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                </div>
+                <div>
+                  <p class="text-stone-400 text-xs uppercase font-semibold">Operating Hours</p>
+                  <p class="text-stone-200 font-medium text-base mt-0.5">
+                    Open Daily, 9:00 AM – 10:00 PM
+                  </p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-3.5">
+                <div class="w-9 h-9 rounded-xl bg-stone-950 border border-stone-800 flex items-center justify-center text-amber-400 shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                  </svg>
+                </div>
+                <div>
+                  <p class="text-stone-400 text-xs uppercase font-semibold">Direct Phone Line</p>
+                  <a href="tel:+918971023674" class="text-amber-400 font-bold text-lg hover:underline mt-0.5 block">
+                    089710 23674
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Service Areas Pills -->
+            <div class="pt-4 border-t border-stone-800">
+              <p class="text-xs text-stone-400 font-semibold uppercase tracking-wider mb-2.5">
+                Primary Service Neighborhoods
+              </p>
+              <div class="flex flex-wrap gap-2">
+                {serviceAreas.map((area) => (
+                  <span class="px-3 py-1 rounded-full text-xs font-medium bg-stone-950 border border-stone-700/60 text-stone-300">
+                    📍 {area}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          <!-- Directions & Call Actions -->
+          <div class="pt-8 flex flex-wrap gap-4">
+            <a
+              href="https://maps.google.com/?q=Sarjapur+Main+Road+Kodathi+Gate+Bengaluru+560035"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-stone-800 hover:bg-stone-700 text-stone-100 font-semibold text-xs sm:text-sm border border-stone-700 transition-colors"
+            >
+              <svg class="w-4 h-4 text-amber-400" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M12.293 5.293a1 1 0 011.414 0l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-2.293-2.293a1 1 0 010-1.414z" clip-rule="evenodd" />
+              </svg>
+              <span>Get Directions on Google Maps</span>
+            </a>
+
+            <a
+              href="tel:+918971023674"
+              class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-stone-950 font-bold text-xs sm:text-sm shadow-md transition-colors"
+            >
+              <span>Call Surya (089710 23674)</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Interactive Map Preview & Quick Booking -->
+        <div class="lg:col-span-5 bg-stone-900/40 border border-stone-800 rounded-3xl p-8 flex flex-col justify-between">
+          <div class="space-y-4">
+            <h4 class="font-serif text-xl font-bold text-stone-100">
+              In-Person & Venue Consultations
+            </h4>
+            <p class="text-xs sm:text-sm text-stone-400 leading-relaxed">
+              We travel directly to your venue anywhere in Sarjapur Road, Bellandur, Marathahalli, or Kodathi to conduct spatial walkthroughs, take measurements, and formulate moodboards before you commit.
+            </p>
+
+            <div class="rounded-2xl overflow-hidden border border-stone-800 relative aspect-video bg-stone-950 flex items-center justify-center">
+              <div class="text-center p-6 space-y-2">
+                <div class="w-12 h-12 mx-auto rounded-full bg-amber-400/20 text-amber-400 flex items-center justify-center text-xl">
+                  📍
+                </div>
+                <p class="font-serif font-bold text-stone-200 text-sm">Kodathi Gate, Sarjapur Main Road</p>
+                <p class="text-xs text-stone-400">Bengaluru, Karnataka 560035</p>
+                <a
+                  href="https://maps.google.com/?q=Sarjapur+Main+Road+Kodathi+Gate+Bengaluru+560035"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-block mt-2 text-xs font-semibold text-amber-400 hover:underline"
+                >
+                  Open in Map Viewer ↗
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-6 border-t border-stone-800/80">
+            <div class="flex items-center justify-between text-xs text-stone-400">
+              <span>Appointment Type:</span>
+              <span class="text-stone-200 font-semibold">Studio & On-Site</span>
+            </div>
+            <div class="flex items-center justify-between text-xs text-stone-400 mt-2">
+              <span>Response Time:</span>
+              <span class="text-emerald-400 font-semibold">Within 2 to 4 Hours</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Lead Capture Quote Form Section -->
+  <section class="py-20 sm:py-28 bg-stone-950 relative border-t border-stone-900" id="quote">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <QuoteForm />
+
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,266 @@
+---
+// src/components/QuoteForm.astro
+// Replace YOUR_WEB3FORMS_ACCESS_KEY with your key from https://web3forms.com (free, no sign-up required)
+const WEB3FORMS_ACCESS_KEY = "YOUR_WEB3FORMS_ACCESS_KEY";
+---
+
+<div class="relative bg-stone-900/90 border border-stone-800 rounded-3xl p-6 sm:p-10 shadow-2xl backdrop-blur-xl">
+  <!-- Subtle decorative ambient glows -->
+  <div class="absolute -top-12 -right-12 w-64 h-64 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
+  <div class="absolute -bottom-12 -left-12 w-64 h-64 bg-amber-600/10 rounded-full blur-3xl pointer-events-none"></div>
+
+  <div class="relative z-10">
+    <!-- Header -->
+    <div class="text-center max-w-xl mx-auto mb-8">
+      <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-amber-400/10 text-amber-400 border border-amber-400/20 mb-3">
+        ✨ Free Consultation & Custom Proposal
+      </span>
+      <h3 class="font-serif text-2xl sm:text-3xl font-bold text-stone-100 mb-2">
+        Let's Plan Your Next Celebration
+      </h3>
+      <p class="text-sm text-stone-400">
+        Tell us about your event vision, style, and budget. Surya will personally respond with creative ideas and custom arrangements.
+      </p>
+    </div>
+
+    <!-- Form -->
+    <form id="event-quote-form" class="space-y-6">
+      <!-- Web3Forms Access Key -->
+      <input type="hidden" name="access_key" value={WEB3FORMS_ACCESS_KEY} />
+      <input type="hidden" name="subject" value="New Celebration Inquiry - Memorable events by Surya" />
+      <input type="hidden" name="from_name" value="Memorable Events Website" />
+
+      <!-- Anti-Spam Botcheck Honeypot -->
+      <input type="checkbox" name="botcheck" class="hidden" style="display: none;" tabindex="-1" autocomplete="off" />
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+        <!-- Client Name -->
+        <div>
+          <label for="form-name" class="block text-xs font-semibold uppercase tracking-wider text-stone-300 mb-2">
+            Your Name <span class="text-amber-400">*</span>
+          </label>
+          <input
+            type="text"
+            id="form-name"
+            name="name"
+            required
+            placeholder="e.g. Aditi Sharma"
+            class="w-full px-4 py-3 rounded-xl bg-stone-950/80 border border-stone-800 text-stone-100 placeholder-stone-500 focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400 text-sm transition-colors"
+          />
+        </div>
+
+        <!-- Phone / WhatsApp -->
+        <div>
+          <label for="form-phone" class="block text-xs font-semibold uppercase tracking-wider text-stone-300 mb-2">
+            Phone / WhatsApp Number <span class="text-amber-400">*</span>
+          </label>
+          <input
+            type="tel"
+            id="form-phone"
+            name="phone"
+            required
+            placeholder="e.g. 089710 23674"
+            class="w-full px-4 py-3 rounded-xl bg-stone-950/80 border border-stone-800 text-stone-100 placeholder-stone-500 focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400 text-sm transition-colors"
+          />
+        </div>
+
+        <!-- Email Address -->
+        <div>
+          <label for="form-email" class="block text-xs font-semibold uppercase tracking-wider text-stone-300 mb-2">
+            Email Address <span class="text-amber-400">*</span>
+          </label>
+          <input
+            type="email"
+            id="form-email"
+            name="email"
+            required
+            placeholder="aditi@example.com"
+            class="w-full px-4 py-3 rounded-xl bg-stone-950/80 border border-stone-800 text-stone-100 placeholder-stone-500 focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400 text-sm transition-colors"
+          />
+        </div>
+
+        <!-- Occasion Dropdown -->
+        <div>
+          <label for="form-occasion" class="block text-xs font-semibold uppercase tracking-wider text-stone-300 mb-2">
+            Occasion / Event Type <span class="text-amber-400">*</span>
+          </label>
+          <select
+            id="form-occasion"
+            name="occasion"
+            required
+            class="w-full px-4 py-3 rounded-xl bg-stone-950/80 border border-stone-800 text-stone-100 focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400 text-sm transition-colors"
+          >
+            <option value="" disabled selected>Select an occasion</option>
+            <option value="Weddings & Engagements">Weddings & Engagements</option>
+            <option value="Birthdays & Anniversaries">Birthdays & Anniversaries</option>
+            <option value="Private Parties">Private Parties</option>
+            <option value="Event Decoration & Themes">Event Decoration & Themes</option>
+            <option value="Corporate / Special Occasion">Corporate / Special Occasion</option>
+          </select>
+        </div>
+
+        <!-- Tentative Date -->
+        <div>
+          <label for="form-date" class="block text-xs font-semibold uppercase tracking-wider text-stone-300 mb-2">
+            Tentative Event Date
+          </label>
+          <input
+            type="date"
+            id="form-date"
+            name="event_date"
+            class="w-full px-4 py-3 rounded-xl bg-stone-950/80 border border-stone-800 text-stone-100 focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400 text-sm transition-colors"
+          />
+        </div>
+
+        <!-- Guest Count -->
+        <div>
+          <label for="form-guests" class="block text-xs font-semibold uppercase tracking-wider text-stone-300 mb-2">
+            Estimated Guests
+          </label>
+          <input
+            type="number"
+            id="form-guests"
+            name="guest_count"
+            min="10"
+            max="5000"
+            placeholder="e.g. 150"
+            class="w-full px-4 py-3 rounded-xl bg-stone-950/80 border border-stone-800 text-stone-100 placeholder-stone-500 focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400 text-sm transition-colors"
+          />
+        </div>
+      </div>
+
+      <!-- Venue / Location in Bengaluru -->
+      <div>
+        <label for="form-location" class="block text-xs font-semibold uppercase tracking-wider text-stone-300 mb-2">
+          Venue / Target Neighborhood in Bengaluru
+        </label>
+        <input
+          type="text"
+          id="form-location"
+          name="preferred_location"
+          placeholder="e.g. Sarjapur Road, Kodathi Gate, Bellandur, or Venue Name"
+          class="w-full px-4 py-3 rounded-xl bg-stone-950/80 border border-stone-800 text-stone-100 placeholder-stone-500 focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400 text-sm transition-colors"
+        />
+      </div>
+
+      <!-- Message / Vision -->
+      <div>
+        <label for="form-message" class="block text-xs font-semibold uppercase tracking-wider text-stone-300 mb-2">
+          Tell Us About Your Vision & Special Arrangements
+        </label>
+        <textarea
+          id="form-message"
+          name="message"
+          rows="3"
+          placeholder="Describe your desired theme, floral preferences, stage decoration, or specific timings..."
+          class="w-full px-4 py-3 rounded-xl bg-stone-950/80 border border-stone-800 text-stone-100 placeholder-stone-500 focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400 text-sm transition-colors resize-y"
+        ></textarea>
+      </div>
+
+      <!-- Async Feedback Messages -->
+      <div id="form-feedback" class="hidden rounded-xl p-4 text-sm font-medium transition-all duration-300"></div>
+
+      <!-- Submit Button -->
+      <div>
+        <button
+          type="submit"
+          id="form-submit-btn"
+          class="w-full py-4 px-6 rounded-xl font-bold text-stone-950 bg-gradient-to-r from-amber-400 via-amber-500 to-amber-600 hover:from-amber-300 hover:to-amber-500 shadow-xl shadow-amber-500/20 hover:shadow-amber-500/30 transition-all duration-300 flex items-center justify-center gap-2 text-base active:scale-[0.99]"
+        >
+          <span id="btn-text">Submit Event Inquiry</span>
+          <svg id="btn-spinner" class="hidden w-5 h-5 animate-spin text-stone-950" fill="none" viewBox="0 0 24 24">
+            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+          </svg>
+        </button>
+      </div>
+
+      <p class="text-center text-xs text-stone-400">
+        🔒 We respect your privacy. No spam. You will be directly contacted by Surya.
+      </p>
+    </form>
+  </div>
+</div>
+
+<script>
+  function setupQuoteForm() {
+    const form = document.getElementById('event-quote-form') as HTMLFormElement | null;
+    const feedback = document.getElementById('form-feedback');
+    const submitBtn = document.getElementById('form-submit-btn') as HTMLButtonElement | null;
+    const btnText = document.getElementById('btn-text');
+    const btnSpinner = document.getElementById('btn-spinner');
+
+    if (!form || !feedback || !submitBtn || !btnText || !btnSpinner) return;
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      // UI Loading state
+      submitBtn.disabled = true;
+      btnText.textContent = 'Submitting your inquiry...';
+      btnSpinner.classList.remove('hidden');
+      feedback.classList.add('hidden');
+      feedback.className = 'hidden rounded-xl p-4 text-sm font-medium transition-all duration-300';
+
+      const formData = new FormData(form);
+
+      try {
+        const response = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          body: formData,
+        });
+
+        const data = await response.json();
+
+        if (response.ok && data.success) {
+          // Success State
+          feedback.innerHTML = `
+            <div class="flex items-start gap-3">
+              <span class="text-xl">🎉</span>
+              <div>
+                <p class="font-bold text-amber-300 text-base">Inquiry Received Successfully!</p>
+                <p class="text-stone-300 text-xs mt-1">Thank you for contacting Memorable Events by Surya. Surya will review your celebration details and connect with you shortly.</p>
+                <a href="https://wa.me/918971023674?text=Hi%20Surya%2C%20I%20just%20submitted%20the%20event%20planning%20inquiry%20form%20on%20your%20website." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 mt-3 text-xs font-semibold text-emerald-400 hover:text-emerald-300 underline">
+                  Need faster response? Connect directly on WhatsApp →
+                </a>
+              </div>
+            </div>
+          `;
+          feedback.className = 'rounded-xl p-4 text-sm font-medium bg-emerald-950/70 border border-emerald-500/40 text-stone-200 block';
+          form.reset();
+        } else {
+          // Failure State
+          const errorMessage = data.message || 'Something went wrong. Please try again or reach out on WhatsApp/Call.';
+          feedback.innerHTML = `
+            <div class="flex items-start gap-2">
+              <span class="text-red-400 text-lg">⚠️</span>
+              <div>
+                <p class="font-semibold text-red-300">${errorMessage}</p>
+                <p class="text-stone-400 text-xs mt-1">Alternatively, call Surya directly at <a href="tel:+918971023674" class="text-amber-400 font-semibold underline">089710 23674</a>.</p>
+              </div>
+            </div>
+          `;
+          feedback.className = 'rounded-xl p-4 text-sm font-medium bg-red-950/70 border border-red-500/40 text-red-200 block';
+        }
+      } catch (err) {
+        feedback.innerHTML = `
+          <div class="flex items-start gap-2">
+            <span class="text-red-400 text-lg">⚠️</span>
+            <div>
+              <p class="font-semibold text-red-300">Network connection error.</p>
+              <p class="text-stone-400 text-xs mt-1">Please call Surya directly at <a href="tel:+918971023674" class="text-amber-400 font-semibold underline">089710 23674</a> or message on WhatsApp.</p>
+            </div>
+          </div>
+        `;
+        feedback.className = 'rounded-xl p-4 text-sm font-medium bg-red-950/70 border border-red-500/40 text-red-200 block';
+      } finally {
+        submitBtn.disabled = false;
+        btnText.textContent = 'Submit Event Inquiry';
+        btnSpinner.classList.add('hidden');
+      }
+    });
+  }
+
+  setupQuoteForm();
+  document.addEventListener('astro:page-load', setupQuoteForm);
+</script>

@@ -1,0 +1,134 @@
+---
+// src/layouts/BaseLayout.astro
+import '../styles/global.css';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import WhatsAppFloat from '../components/WhatsAppFloat.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  canonicalPath?: string;
+  pageType?: 'website' | 'article';
+}
+
+const {
+  title = "Memorable events by Surya | Premier Event Planning Service in Bengaluru",
+  description = "Memorable Events is your trusted partner for planning and organizing unforgettable celebrations. We specialize in creating beautifully planned events tailored to your vision, style, and budget. From birthdays and anniversaries to weddings, engagements, private parties, and special occasions, we take care of every detail to make your event seamless and memorable.",
+  image = "/og-image.jpg",
+  canonicalPath = Astro.url.pathname,
+  pageType = "website",
+} = Astro.props;
+
+const siteUrl = Astro.site ? Astro.site.toString().replace(/\/$/, '') : 'https://memorableeventsbysurya.com';
+const canonicalURL = new URL(canonicalPath, siteUrl).href;
+const socialImageURL = image.startsWith('http') ? image : new URL(image, siteUrl).href;
+
+// Exact NAP JSON-LD Schema
+const localBusinessSchema = {
+  "@context": "https://schema.org",
+  "@type": "EventPlanner",
+  "@id": `${siteUrl}/#organization`,
+  "name": "Memorable events by Surya",
+  "alternateName": "Memorable Events",
+  "description": "Memorable Events is your trusted partner for planning and organizing unforgettable celebrations. We specialize in creating beautifully planned events tailored to your vision, style, and budget. From birthdays and anniversaries to weddings, engagements, private parties, and special occasions, we take care of every detail to make your event seamless and memorable. Our services include event decoration, theme planning, venue coordination, and customized event arrangements. At Memorable Events, we believe every occasion deserves to be special, and we are committed to delivering creative ideas, quality service, and memorable experiences. Let us turn your special moments into lasting memories!",
+  "url": siteUrl,
+  "telephone": "089710 23674",
+  "priceRange": "₹₹₹",
+  "image": socialImageURL,
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Sarjapur Main Road, Kodathi Gate",
+    "addressLocality": "Bengaluru",
+    "addressRegion": "Karnataka",
+    "postalCode": "560035",
+    "addressCountry": "India"
+  },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 12.8988,
+    "longitude": 77.7056
+  },
+  "areaServed": [
+    { "@type": "AdministrativeArea", "name": "Sarjapur Road" },
+    { "@type": "AdministrativeArea", "name": "Kodathi" },
+    { "@type": "AdministrativeArea", "name": "Bellandur" },
+    { "@type": "AdministrativeArea", "name": "Marathahalli" },
+    { "@type": "AdministrativeArea", "name": "Carmelaram" },
+    { "@type": "City", "name": "Bengaluru" }
+  ],
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday",
+        "Sunday"
+      ],
+      "opens": "09:00",
+      "closes": "22:00"
+    }
+  ],
+  "sameAs": [
+    "https://wa.me/918971023674"
+  ]
+};
+---
+
+<!doctype html>
+<html lang="en" class="scroll-smooth bg-stone-950 text-stone-100">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="generator" content={Astro.generator} />
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href={canonicalURL} />
+
+    <!-- Primary Meta Tags -->
+    <title>{title}</title>
+    <meta name="title" content={title} />
+    <meta name="description" content={description} />
+    <meta name="keywords" content="event planning service, wedding planner Bengaluru, birthday party planner Sarjapur Road, stage decoration Kodathi, private party organizer Bellandur, Memorable events by Surya" />
+    <meta name="author" content="Surya" />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content={pageType} />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={socialImageURL} />
+    <meta property="og:site_name" content="Memorable events by Surya" />
+    <meta property="og:locale" content="en_IN" />
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content={canonicalURL} />
+    <meta property="twitter:title" content={title} />
+    <meta property="twitter:description" content={description} />
+    <meta property="twitter:image" content={socialImageURL} />
+
+    <!-- Preconnect Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <!-- JSON-LD LocalBusiness Schema -->
+    <script type="application/ld+json" set:html={JSON.stringify(localBusinessSchema)} />
+  </head>
+  <body class="min-h-screen flex flex-col bg-stone-950 text-stone-100 selection:bg-amber-400 selection:text-stone-950 antialiased font-sans">
+    <Navbar />
+
+    <main class="flex-1 pt-20">
+      <slot />
+    </main>
+
+    <Footer />
+    <WhatsAppFloat />
+  </body>
+</html>
