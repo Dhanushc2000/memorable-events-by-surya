@@ -1,0 +1,199 @@
+---
+// src/components/GoogleReviews.astro
+import { getCollection } from 'astro:content';
+
+const GOOGLE_PLACE_ID = 'ChIJM5ZRcqkTrjsRYIEvu-oH4aw';
+const GOOGLE_REVIEW_URL = 'https://g.page/r/CWCBL7vqB-GsEAE/review';
+const GOOGLE_MAPS_URL = `https://www.google.com/maps/place/?q=place_id:${GOOGLE_PLACE_ID}`;
+
+interface GoogleReviewItem {
+  authorName: string;
+  authorPhoto?: string;
+  rating: number;
+  text: string;
+  relativeTime: string;
+  authorUrl?: string;
+}
+
+let liveRating: number | null = null;
+let liveReviewCount: number | null = null;
+let liveReviews: GoogleReviewItem[] = [];
+
+// Optional live Google Places API v1 sync at build time when GOOGLE_PLACES_API_KEY is configured
+const placesApiKey = import.meta.env.GOOGLE_PLACES_API_KEY || process.env.GOOGLE_PLACES_API_KEY;
+
+if (placesApiKey) {
+  try {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 4500);
+    const res = await fetch(`https://places.googleapis.com/v1/places/${GOOGLE_PLACE_ID}`, {
+      headers: {
+        'X-Goog-Api-Key': placesApiKey,
+        'X-Goog-FieldMask': 'rating,userRatingCount,reviews',
+      },
+      signal: controller.signal,
+    });
+    clearTimeout(timeout);
+
+    if (res.ok) {
+      const data = await res.json();
+      if (typeof data.rating === 'number') liveRating = data.rating;
+      if (typeof data.userRatingCount === 'number') liveReviewCount = data.userRatingCount;
+      if (Array.isArray(data.reviews)) {
+        liveReviews = data.reviews
+          .filter((r: any) => r?.text?.text)
+          .slice(0, 3)
+          .map((r: any) => ({
+            authorName: r.authorAttribution?.displayName || 'Google Reviewer',
+            authorPhoto: r.authorAttribution?.photoUri,
+            authorUrl: r.authorAttribution?.uri,
+            rating: typeof r.rating === 'number' ? r.rating : 5,
+            text: r.text.text,
+            relativeTime: r.relativePublishTimeDescription || 'Verified Google Review',
+          }));
+      }
+    }
+  } catch {
+    // Gracefully fall back to direct Google Review portal + case study reflections
+  }
+}
+
+const allEvents = await getCollection('events');
+const caseStudyReflections = allEvents
+  .filter((e) => !e.id.startsWith('_') && e.data.testimonial)
+  .slice(0, 3)
+  .map((e) => ({
+    quote: e.data.testimonial!.quote,
+    author: e.data.testimonial!.author,
+    relation: e.data.testimonial!.relation || e.data.category,
+    location: e.data.location.split(',')[0],
+    slug: e.slug || e.id.replace(/\.md$/, ''),
+  }));
+---
+
+<div class="mt-16 pt-14 border-t border-atelier-sand" id="reviews">
+  <!-- Google Reviews Header Bar -->
+  <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 mb-10 p-6 sm:p-8 rounded-2xl bg-white border border-atelier-sand shadow-sm">
+    <div class="flex items-start sm:items-center gap-4">
+      <!-- Official Google G Icon -->
+      <div class="w-12 h-12 rounded-2xl bg-atelier-ivory border border-atelier-sand flex items-center justify-center shrink-0 shadow-sm">
+        <svg class="w-6 h-6" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/>
+          <path fill="#34A853" d="M12 24c3.3 0 6.08-1.09 8.1-2.96l-3.88-3.05c-1.09.73-2.48 1.16-4.22 1.16-3.24 0-5.99-2.19-6.97-5.13H1.03v3.14C3.04 21.15 7.21 24 12 24Z"/>
+          <path fill="#FBBC05" d="M5.03 14.02c-.25-.73-.39-1.51-.39-2.32s.14-1.59.39-2.32V6.24H1.03A11.98 11.98 0 0 0 0 11.7c0 1.93.46 3.76 1.03 5.46l4-3.14Z"/>
+          <path fill="#EA4335" d="M12 4.75c1.8 0 3.41.62 4.68 1.83l3.51-3.51C18.07 1.19 15.3 0 12 0 7.21 0 3.04 2.85 1.03 6.24l4 3.14C6.01 6.94 8.76 4.75 12 4.75Z"/>
+        </svg>
+      </div>
+
+      <div>
+        <div class="flex flex-wrap items-center gap-2.5">
+          <span class="text-xs font-semibold uppercase tracking-[0.18em] text-atelier-gold-dark">
+            Google Reviews
+          </span>
+          <div class="flex items-center gap-0.5 text-amber-500" aria-label="5 out of 5 stars">
+            {Array.from({ length: 5 }).map(() => (
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20">
+                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+              </svg>
+            ))}
+          </div>
+          {liveRating !== null && (
+            <span class="text-xs font-semibold text-atelier-espresso">
+              {liveRating.toFixed(1)} {liveReviewCount ? `(${liveReviewCount} reviews)` : ''}
+            </span>
+          )}
+        </div>
+        <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-atelier-espresso mt-1">
+          Client Reviews & Celebrations
+        </h3>
+      </div>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-3">
+      <a
+        href={GOOGLE_MAPS_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-semibold uppercase tracking-[0.12em] bg-atelier-cream hover:bg-atelier-sand/70 text-atelier-espresso border border-atelier-sand transition-colors"
+      >
+        <span>Read on Google</span>
+        <span>↗</span>
+      </a>
+      <a
+        href={GOOGLE_REVIEW_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-semibold uppercase tracking-[0.12em] bg-atelier-espresso hover:bg-atelier-gold-dark text-atelier-ivory shadow-sm transition-colors"
+      >
+        <span>Write a Google Review</span>
+        <span>↗</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Live Google Reviews (when GOOGLE_PLACES_API_KEY is configured) or Curated Client Reflections -->
+  {liveReviews.length > 0 ? (
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      {liveReviews.map((review) => (
+        <article class="p-7 rounded-2xl bg-white border border-atelier-sand flex flex-col justify-between space-y-5 shadow-sm">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-0.5 text-amber-500">
+                {Array.from({ length: Math.round(review.rating) }).map(() => (
+                  <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20">
+                    <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                  </svg>
+                ))}
+              </div>
+              <span class="text-[11px] font-medium text-atelier-taupe">{review.relativeTime}</span>
+            </div>
+            <p class="font-serif italic text-base text-atelier-espresso leading-relaxed line-clamp-5">
+              "{review.text}"
+            </p>
+          </div>
+          <footer class="pt-4 border-t border-atelier-sand/70 flex items-center justify-between text-xs">
+            <div class="flex items-center gap-2.5">
+              {review.authorPhoto ? (
+                <img src={review.authorPhoto} alt={review.authorName} class="w-7 h-7 rounded-full object-cover" loading="lazy" />
+              ) : (
+                <div class="w-7 h-7 rounded-full bg-atelier-espresso text-atelier-gold-light flex items-center justify-center font-serif font-semibold">
+                  {review.authorName[0]}
+                </div>
+              )}
+              <span class="font-semibold text-atelier-espresso">{review.authorName}</span>
+            </div>
+            <span class="text-atelier-gold-dark font-medium">Google</span>
+          </footer>
+        </article>
+      ))}
+    </div>
+  ) : (
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      {caseStudyReflections.map((t) => (
+        <blockquote class="p-7 rounded-2xl bg-white border border-atelier-sand flex flex-col justify-between space-y-5 shadow-sm">
+          <div class="space-y-3">
+            <div class="flex items-center gap-0.5 text-amber-500">
+              {Array.from({ length: 5 }).map(() => (
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20">
+                  <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                </svg>
+              ))}
+            </div>
+            <p class="font-serif italic text-base sm:text-lg text-atelier-espresso leading-relaxed">
+              "{t.quote}"
+            </p>
+          </div>
+          <footer class="pt-4 border-t border-atelier-sand/70 flex items-center justify-between text-xs">
+            <div>
+              <cite class="not-italic font-semibold text-atelier-espresso block">{t.author}</cite>
+              <span class="text-atelier-taupe">{t.relation}</span>
+            </div>
+            <a href={`/portfolio/${t.slug}`} class="text-atelier-gold-dark font-medium hover:underline">
+              {t.location} →
+            </a>
+          </blockquote>
+        </blockquote>
+      ))}
+    </div>
+  )}
+</div>

@@ -15,9 +15,9 @@ const quickLinks = [
   { name: 'Home', href: '/' },
   { name: 'Services', href: '/#services' },
   { name: 'Portfolio Case Studies', href: '/#portfolio' },
-  { name: 'Why Choose Us', href: '/#why-us' },
+  { name: 'Planning Process', href: '/#process' },
   { name: 'Studio & Hours', href: '/#studio' },
-  { name: 'Request Quote', href: '/#quote' },
+  { name: 'Request Consultation', href: '/#quote' },
 ];
 
 const servicesList = [
@@ -30,47 +30,44 @@ const servicesList = [
 ];
 ---
 
-<footer class="bg-stone-950 border-t border-stone-800 text-stone-300 pt-16 pb-12 relative overflow-hidden" id="contact">
+<footer class="bg-atelier-espresso border-t border-atelier-gold/25 text-stone-300 pt-16 pb-12 relative overflow-hidden" id="contact">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 sm:gap-12 pb-12 border-b border-stone-800">
-      
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 sm:gap-12 pb-12 border-b border-white/10">
+
       <!-- Brand & Description -->
       <div class="space-y-4 lg:col-span-1">
-        <a href="/" class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-full bg-gradient-to-br from-amber-400 via-amber-500 to-amber-700 flex items-center justify-center text-stone-950 font-bold shadow-md">
-            <svg class="w-5 h-5 text-stone-950" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" />
+        <a href="/" class="flex items-center gap-3 group">
+          <div class="w-10 h-10 rounded-full bg-atelier-charcoal border border-atelier-gold/50 flex items-center justify-center">
+            <svg class="w-5 h-5 text-atelier-gold-light" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 18V6l8 7.5L20 6v12" />
             </svg>
           </div>
           <div class="flex flex-col">
-            <span class="font-serif text-lg font-bold text-stone-100">
-              Memorable events <span class="text-amber-400 font-sans text-sm">by Surya</span>
+            <span class="font-serif text-xl font-semibold text-atelier-ivory leading-none">
+              Memorable events <span class="italic font-normal text-atelier-gold-light text-lg">by Surya</span>
             </span>
-            <span class="text-[10px] text-stone-400 uppercase tracking-widest -mt-1">
+            <span class="text-[10px] text-stone-400 uppercase tracking-[0.2em] mt-1">
               Event Planning Service
             </span>
           </div>
         </a>
-        <p class="text-xs text-stone-400 leading-relaxed">
+        <p class="text-xs text-stone-300/80 leading-relaxed">
           Memorable Events is your trusted partner for planning and organizing unforgettable celebrations. We specialize in creating beautifully planned events tailored to your vision, style, and budget.
         </p>
-        <div class="pt-2">
-          <p class="text-xs text-amber-400/90 font-medium italic">
-            "Let us turn your special moments into lasting memories!"
-          </p>
-        </div>
+        <p class="font-serif text-sm text-atelier-gold-light italic pt-1">
+          "Let us turn your special moments into lasting memories!"
+        </p>
       </div>
 
       <!-- Quick Links -->
       <div>
-        <h4 class="font-serif text-stone-100 font-semibold text-base mb-4 tracking-wide flex items-center gap-2">
-          <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+        <h4 class="font-serif text-atelier-ivory font-semibold text-lg mb-4 tracking-wide">
           Quick Navigation
         </h4>
         <ul class="space-y-2.5 text-xs sm:text-sm">
           {quickLinks.map((link) => (
             <li>
-              <a href={link.href} class="text-stone-400 hover:text-amber-400 transition-colors">
+              <a href={link.href} class="text-stone-300/80 hover:text-atelier-gold-light transition-colors">
                 {link.name}
               </a>
             </li>
@@ -80,14 +77,13 @@ const servicesList = [
 
       <!-- Specialized Services -->
       <div>
-        <h4 class="font-serif text-stone-100 font-semibold text-base mb-4 tracking-wide flex items-center gap-2">
-          <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+        <h4 class="font-serif text-atelier-ivory font-semibold text-lg mb-4 tracking-wide">
           Our Services
         </h4>
         <ul class="space-y-2.5 text-xs sm:text-sm">
           {servicesList.map((service) => (
-            <li class="text-stone-400 flex items-center gap-2">
-              <span class="text-amber-400 text-xs">✦</span>
+            <li class="text-stone-300/80 flex items-center gap-2.5">
+              <span class="w-1 h-1 rounded-full bg-atelier-gold-light shrink-0"></span>
               <span>{service}</span>
             </li>
           ))}
@@ -96,20 +92,19 @@ const servicesList = [
 
       <!-- Exact NAP (Name, Address, Phone) & Operating Hours -->
       <div class="space-y-4">
-        <h4 class="font-serif text-stone-100 font-semibold text-base mb-4 tracking-wide flex items-center gap-2">
-          <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+        <h4 class="font-serif text-atelier-ivory font-semibold text-lg mb-4 tracking-wide">
           Studio & Contact
         </h4>
 
         <!-- Address -->
         <div class="flex items-start gap-3 text-xs sm:text-sm text-stone-300">
-          <svg class="w-5 h-5 text-amber-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+          <svg class="w-4 h-4 text-atelier-gold-light shrink-0 mt-1" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
           </svg>
           <div>
-            <p class="font-medium text-stone-200">Studio Address</p>
-            <p class="text-stone-400 leading-snug">
+            <p class="font-medium text-atelier-ivory">Studio Address</p>
+            <p class="text-stone-300/80 leading-snug mt-0.5">
               Sarjapur Main Road, Kodathi Gate, Bengaluru, Karnataka 560035, India
             </p>
           </div>
@@ -117,68 +112,67 @@ const servicesList = [
 
         <!-- Phone Number -->
         <div class="flex items-start gap-3 text-xs sm:text-sm text-stone-300">
-          <svg class="w-5 h-5 text-amber-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+          <svg class="w-4 h-4 text-atelier-gold-light shrink-0 mt-1" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
           </svg>
           <div>
-            <p class="font-medium text-stone-200">Phone & Inquiries</p>
-            <a href="tel:+918971023674" class="text-amber-400 font-semibold hover:underline">
-              089710 23674
+            <p class="font-medium text-atelier-ivory">Phone & Inquiries</p>
+            <a href="tel:+918971023674" class="text-atelier-gold-light font-semibold hover:underline">
+              89710 23674
             </a>
           </div>
         </div>
 
         <!-- Operating Hours -->
         <div class="flex items-start gap-3 text-xs sm:text-sm text-stone-300">
-          <svg class="w-5 h-5 text-amber-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+          <svg class="w-4 h-4 text-atelier-gold-light shrink-0 mt-1" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
           </svg>
           <div>
-            <p class="font-medium text-stone-200">Operating Hours</p>
-            <p class="text-stone-400">Open Daily, 9:00 AM – 10:00 PM</p>
+            <p class="font-medium text-atelier-ivory">Operating Hours</p>
+            <p class="text-stone-300/80">Open Daily, 9:00 AM – 10:00 PM</p>
           </div>
         </div>
 
         <!-- WhatsApp Link -->
         <div class="flex items-start gap-3 text-xs sm:text-sm text-stone-300 pt-1">
-          <svg class="w-5 h-5 text-emerald-400 shrink-0 mt-0.5 fill-current" viewBox="0 0 24 24">
+          <svg class="w-4 h-4 text-emerald-400 shrink-0 mt-1 fill-current" viewBox="0 0 24 24">
             <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/>
           </svg>
           <div>
-            <p class="font-medium text-stone-200">Direct WhatsApp</p>
+            <p class="font-medium text-atelier-ivory">Direct WhatsApp</p>
             <a href="https://wa.me/918971023674" target="_blank" rel="noopener noreferrer" class="text-emerald-400 font-semibold hover:underline">
               wa.me/918971023674
             </a>
           </div>
         </div>
-
       </div>
 
     </div>
 
     <!-- Service Areas Bar for Local SEO -->
-    <div class="py-6 border-b border-stone-800/80 flex flex-wrap items-center justify-between gap-4 text-xs text-stone-400">
+    <div class="py-6 border-b border-white/10 flex flex-wrap items-center justify-between gap-4 text-xs text-stone-400">
       <div class="flex flex-wrap items-center gap-2">
-        <span class="text-stone-300 font-semibold uppercase tracking-wider">Service Areas:</span>
+        <span class="text-atelier-ivory font-semibold uppercase tracking-[0.14em]">Service Areas:</span>
         {serviceAreas.map((area, idx) => (
           <span class="inline-flex items-center">
-            <span class="hover:text-amber-400 transition-colors">{area}</span>
-            {idx < serviceAreas.length - 1 && <span class="mx-2 text-stone-700">•</span>}
+            <span class="hover:text-atelier-gold-light transition-colors">{area}</span>
+            {idx < serviceAreas.length - 1 && <span class="mx-2 text-stone-600">•</span>}
           </span>
         ))}
       </div>
-      <div class="text-stone-400">
-        Category: <span class="text-stone-200 font-medium">Event Planning Service</span>
+      <div>
+        Category: <span class="text-atelier-ivory font-medium">Event Planning Service</span>
       </div>
     </div>
 
-    <!-- Bottom Copyright & Cloudflare Note -->
-    <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-stone-400">
+    <!-- Bottom Copyright -->
+    <div class="pt-6 pb-8 sm:pb-4 md:pr-44 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-stone-400">
       <p>
-        © {currentYear} <strong class="text-stone-300">Memorable events by Surya</strong>. All rights reserved.
+        © {currentYear} <strong class="text-atelier-ivory font-medium">Memorable events by Surya</strong>. All rights reserved.
       </p>
       <p class="text-[11px] text-stone-400">
-        Designed for zero-cost static hosting on Cloudflare Pages.
+        Sarjapur Main Road, Kodathi Gate, Bengaluru • Crafted for Cloudflare Pages
       </p>
     </div>
   </div>

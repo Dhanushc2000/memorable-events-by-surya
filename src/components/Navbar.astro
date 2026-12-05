@@ -3,39 +3,42 @@
 const navLinks = [
   { name: 'Services', href: '/#services' },
   { name: 'Portfolio', href: '/#portfolio' },
+  { name: 'Process', href: '/#process' },
   { name: 'Why Us', href: '/#why-us' },
   { name: 'Studio', href: '/#studio' },
-  { name: 'Contact', href: '/#contact' },
 ];
 ---
 
-<header class="fixed top-0 left-0 right-0 z-50 bg-stone-950/90 backdrop-blur-md border-b border-stone-800/80 transition-all duration-300" id="main-navbar">
+<header
+  class="fixed top-0 left-0 right-0 z-50 bg-atelier-ivory/95 backdrop-blur-md border-b border-atelier-sand transition-all duration-300"
+  id="main-navbar"
+>
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="flex items-center justify-between h-20">
-      
-      <!-- Brand Logo / Name -->
-      <a href="/" class="flex items-center gap-3 group">
-        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-amber-400 via-amber-500 to-amber-700 flex items-center justify-center shadow-lg shadow-amber-500/20 group-hover:scale-105 transition-transform duration-300">
-          <svg class="w-5 h-5 text-stone-950" fill="currentColor" viewBox="0 0 24 24">
-            <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" />
+
+      <!-- Brand Identity -->
+      <a href="/" class="flex items-center gap-3.5 group">
+        <div class="w-10 h-10 rounded-full bg-atelier-espresso border border-atelier-gold/50 flex items-center justify-center shadow-sm group-hover:border-atelier-gold transition-colors duration-300">
+          <svg class="w-5 h-5 text-atelier-gold-light" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 18V6l8 7.5L20 6v12" />
           </svg>
         </div>
         <div class="flex flex-col">
-          <span class="font-serif text-lg sm:text-xl font-bold tracking-tight text-stone-100 group-hover:text-amber-400 transition-colors">
-            Memorable events <span class="text-amber-400 font-sans font-normal text-sm sm:text-base">by Surya</span>
+          <span class="font-serif text-xl sm:text-2xl font-semibold tracking-tight text-atelier-espresso group-hover:text-atelier-gold-dark transition-colors leading-none">
+            Memorable events <span class="italic font-normal text-atelier-gold-dark text-lg sm:text-xl">by Surya</span>
           </span>
-          <span class="text-[10px] text-stone-400 uppercase tracking-widest -mt-1 hidden sm:block">
+          <span class="text-[10px] text-atelier-taupe uppercase tracking-[0.22em] mt-1 hidden sm:block font-medium">
             Event Planning Service • Bengaluru
           </span>
         </div>
       </a>
 
       <!-- Desktop Navigation Links -->
-      <nav class="hidden lg:flex items-center space-x-8">
+      <nav class="hidden lg:flex items-center space-x-8" aria-label="Main Navigation">
         {navLinks.map((link) => (
           <a
             href={link.href}
-            class="text-sm font-medium text-stone-300 hover:text-amber-400 transition-colors py-1 relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-amber-400 hover:after:w-full after:transition-all after:duration-300"
+            class="text-[13px] font-medium uppercase tracking-[0.12em] text-atelier-taupe hover:text-atelier-espresso transition-colors py-1 relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1.5px] after:bg-atelier-gold hover:after:w-full after:transition-all after:duration-300"
           >
             {link.name}
           </a>
@@ -46,39 +49,39 @@ const navLinks = [
       <div class="hidden md:flex items-center space-x-5">
         <a
           href="tel:+918971023674"
-          class="flex items-center gap-2 text-stone-300 hover:text-amber-400 transition-colors text-sm font-semibold tracking-wide"
-          aria-label="Call Memorable events by Surya at 089710 23674"
+          class="flex items-center gap-2.5 text-atelier-espresso hover:text-atelier-gold-dark transition-colors text-sm font-semibold"
+          aria-label="Call Memorable events by Surya at 89710 23674"
         >
-          <div class="w-8 h-8 rounded-full bg-stone-900 border border-stone-700 flex items-center justify-center text-amber-400">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+          <span class="w-8 h-8 rounded-full bg-atelier-cream border border-atelier-sand flex items-center justify-center text-atelier-gold-dark">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
             </svg>
-          </div>
-          <span class="tracking-wider">089710 23674</span>
+          </span>
+          <span class="tracking-wide">89710 23674</span>
         </a>
 
         <a
           href="/#quote"
-          class="inline-flex items-center justify-center px-5 py-2.5 text-sm font-semibold text-stone-950 bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 rounded-full shadow-lg shadow-amber-500/20 hover:shadow-amber-500/30 transition-all duration-300 active:scale-95"
+          class="inline-flex items-center justify-center px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-atelier-ivory bg-atelier-espresso hover:bg-atelier-gold-dark rounded-full shadow-sm transition-all duration-300"
         >
           Plan Your Event
         </a>
       </div>
 
-      <!-- Mobile Hamburger Button -->
-      <div class="flex items-center md:hidden">
+      <!-- Mobile / Tablet Hamburger Button -->
+      <div class="flex items-center lg:hidden">
         <button
           type="button"
           id="mobile-menu-btn"
           aria-expanded="false"
           aria-label="Toggle Navigation Menu"
-          class="p-2 rounded-lg text-stone-400 hover:text-stone-100 hover:bg-stone-900 focus:outline-none"
+          class="p-2 rounded-lg text-atelier-espresso hover:bg-atelier-cream focus:outline-none transition-colors"
         >
-          <svg class="w-6 h-6" id="menu-icon-bars" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          <svg class="w-6 h-6" id="menu-icon-bars" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
           </svg>
-          <svg class="w-6 h-6 hidden" id="menu-icon-close" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          <svg class="w-6 h-6 hidden" id="menu-icon-close" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
           </svg>
         </button>
       </div>
@@ -86,33 +89,33 @@ const navLinks = [
     </div>
   </div>
 
-  <!-- Mobile Dropdown Navigation -->
-  <div id="mobile-menu" class="hidden md:hidden bg-stone-950/95 border-b border-stone-800 px-4 pt-3 pb-6 space-y-3 backdrop-blur-xl">
-    <div class="flex flex-col space-y-3">
+  <!-- Mobile / Tablet Dropdown Navigation -->
+  <div id="mobile-menu" class="hidden lg:hidden bg-atelier-ivory border-b border-atelier-sand px-5 pt-3 pb-7 space-y-3 shadow-xl">
+    <div class="flex flex-col space-y-1">
       {navLinks.map((link) => (
         <a
           href={link.href}
-          class="mobile-nav-link text-stone-300 hover:text-amber-400 px-3 py-2 rounded-md text-base font-medium transition-colors"
+          class="mobile-nav-link text-atelier-espresso hover:text-atelier-gold-dark hover:bg-atelier-cream/60 px-3 py-2.5 rounded-lg text-sm font-semibold uppercase tracking-[0.12em] transition-colors"
         >
           {link.name}
         </a>
       ))}
     </div>
 
-    <div class="pt-4 border-t border-stone-800/80 flex flex-col gap-3">
+    <div class="pt-4 border-t border-atelier-sand flex flex-col gap-3 md:hidden">
       <a
         href="tel:+918971023674"
-        class="flex items-center justify-center gap-3 py-3 px-4 rounded-xl bg-stone-900 border border-stone-700 text-amber-400 font-semibold text-sm"
+        class="flex items-center justify-center gap-2.5 py-3 px-4 rounded-xl bg-atelier-cream border border-atelier-sand text-atelier-espresso font-semibold text-sm"
       >
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+        <svg class="w-4 h-4 text-atelier-gold-dark" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
         </svg>
-        <span>Call Surya: 089710 23674</span>
+        <span>Call Surya: 89710 23674</span>
       </a>
 
       <a
         href="/#quote"
-        class="mobile-nav-link block text-center py-3 px-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-stone-950 font-bold text-sm shadow-md"
+        class="mobile-nav-link block text-center py-3 px-4 rounded-xl bg-atelier-espresso hover:bg-atelier-gold-dark text-atelier-ivory font-semibold uppercase tracking-[0.14em] text-xs shadow-sm transition-colors"
       >
         Plan Your Event
       </a>

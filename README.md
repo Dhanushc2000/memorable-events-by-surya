@@ -11,8 +11,9 @@ A complete, production-ready, dark-luxury static website for **Memorable events 
 - **Description:** `Memorable Events is your trusted partner for planning and organizing unforgettable celebrations. We specialize in creating beautifully planned events tailored to your vision, style, and budget. From birthdays and anniversaries to weddings, engagements, private parties, and special occasions, we take care of every detail to make your event seamless and memorable. Our services include event decoration, theme planning, venue coordination, and customized event arrangements. At Memorable Events, we believe every occasion deserves to be special, and we are committed to delivering creative ideas, quality service, and memorable experiences. Let us turn your special moments into lasting memories!`
 - **Address:** `Sarjapur Main Road, Kodathi Gate, Bengaluru, Karnataka 560035, India`
 - **Service Areas:** `Sarjapur Road`, `Kodathi`, `Bellandur`, `Marathahalli`, `Carmelaram`, `Bengaluru`
-- **Phone Number:** `089710 23674` (`tel:+918971023674`)
+- **Phone Number:** `89710 23674` (`tel:+918971023674`)
 - **Primary WhatsApp Link:** `https://wa.me/918971023674`
+- **Google Review Link:** `https://g.page/r/CWCBL7vqB-GsEAE/review` (Place ID: `ChIJM5ZRcqkTrjsRYIEvu-oH4aw`)
 - **Operating Hours:** `Open Daily, 9:00 AM – 10:00 PM`
 
 ---
@@ -100,3 +101,12 @@ Adding a new event case study takes less than 2 minutes:
    - **Build output directory:** `dist`
    - **Node.js version:** `20` or `22` (set environment variable `NODE_VERSION=20` if prompted)
 4. Click **Save and Deploy**. Your site will be live on a fast global edge network for free!
+
+---
+
+## 6. Live Google Reviews Setup (Optional Automated Sync)
+
+[GoogleReviews.astro](file:///d:/MemorableEvents/src/components/GoogleReviews.astro) is wired with your Google Business Place ID (`ChIJM5ZRcqkTrjsRYIEvu-oH4aw`) and direct review link (`https://g.page/r/CWCBL7vqB-GsEAE/review`).
+
+- By default, it displays the Google Reviews header with direct **Read on Google** and **Write a Google Review** links plus your curated client reflections.
+- To pull live Google reviews automatically during static builds, add an environment variable `GOOGLE_PLACES_API_KEY` in Cloudflare Pages (or a local `.env` file) with the Google **Places API (New)** enabled.

@@ -4,15 +4,22 @@ export default {
   theme: {
     extend: {
       colors: {
-        brand: {
-          gold: '#f59e0b',
-          'gold-light': '#fbbf24',
-          'gold-dark': '#d97706',
+        atelier: {
+          ivory: '#FAF7F2',
+          cream: '#F3EDE3',
+          sand: '#E6DFD3',
+          espresso: '#1A1614',
+          charcoal: '#241E1B',
+          taupe: '#5E564E',
+          gold: '#A67C37',
+          'gold-light': '#C69E57',
+          'gold-dark': '#856022',
+          sage: '#3F5E4D',
         },
       },
       fontFamily: {
-        serif: ['"Playfair Display"', 'Georgia', 'serif'],
-        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+        serif: ['"Cormorant Garamond"', '"Playfair Display"', 'Georgia', 'serif'],
+        sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
       },
     },
   },
